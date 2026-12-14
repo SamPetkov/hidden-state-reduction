@@ -1,0 +1,43 @@
+\section{Setting and notation}\label{observations-and-the-main-theorem}
+
+A microscopic model is a finite irreducible continuous-time chain with finite rates and reciprocal support: a transition is present precisely when its reverse is present. Missing reciprocal edge pairs are allowed. The row generator is \(Q\), stationary probabilities are \(\pi\), and stationary directed flows are \(n_{xy}=\pi_xq_{xy}\). Logarithms are natural, and entropy is measured in units of Boltzmann's constant. Entropy production means
+
+\[\sigma(Q)=\sum_{x<y}(n_{xy}-n_{yx})\log(n_{xy}/n_{yx}),\]
+
+with an absent pair contributing zero. The labels are unchanged by time reversal. There are two individually visible states, \(1,2\), and one observed label for all hidden states. A hidden excursion includes its whole hidden duration, excludes visible holding times, and includes return excursions. Write \(R_{ij}\) for its stationary occurrence rate and \(L_{ij}=R_{ij}\mathbb E[T\mid i\to H\to j]\). Let \(f_{ij}(t)\) be the stationary occurrence-rate density of excursions \(i\to H\to j\) of duration \(t\), so that \(R_{ij}=\int_0^\infty f_{ij}\,dt\) and \(L_{ij}=\int_0^\infty tf_{ij}\,dt\).
+
+The masses are $P_i=\pi_i$ and $P_H=\sum_{h\in H}\pi_h$. For distinct observed labels $a\ne b$, the coarse flow $F_{ab}$ sums stationary microscopic flows from block $a$ to block $b$. Internal hidden jumps do not change the observed label and are not entries of $F$. The label map is instantaneous and reversal even, so observation and reversal commute. Mathematically $\sigma$ is stationary path irreversibility; its identification with total physical dissipation requires thermodynamically resolved transitions obeying local detailed balance \cite{Seifert2012}.
+
+For the positive-determinant results, the fixed data are \(d=(P,F,R,L)\). The fixed-data infimum and safety theorems below assume:
+
+\begin{itemize}
+\tightlist
+\item
+  \(P_1,P_2,P_H>0\) and their sum is one;
+\item
+  \(F_{12},F_{21}>0\), and every entry of \(R,L\) is strictly positive;
+\item
+  the consistency identities
+\end{itemize}
+
+\[\begin{gathered}
+R\mathbf1=(F_{1H},F_{2H})^T,\qquad \mathbf1^TR=(F_{H1},F_{H2}),\\
+\mathbf1^TL\mathbf1=P_H,\qquad F_{12}-F_{21}=R_{21}-R_{12}.
+\end{gathered}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(\det R>0\).
+\end{itemize}
+
+All rates use a fixed time unit. \(P,L\) are dimensionless, while \(F,R,\sigma\) have inverse-time units. Put
+
+\begin{equation}\label{eq:H1}
+B(d)=(F_{12}-F_{21})\log(F_{12}/F_{21})
+ +(R_{12}-R_{21})\log(R_{12}/R_{21}).
+\end{equation}
+
+Let \(\mathcal C_k(d)\) be all compatible models with at most \(k\) hidden states, \(I_k(d)=\inf_{Q\in\mathcal C_k(d)}\sigma(Q)\), and let \(I_\infty\) denote the infimum over any finite hidden dimension. This is a union over finite models, not an infinite-state chain. Infima over empty classes are not used as safety certificates.
+
+

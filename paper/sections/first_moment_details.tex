@@ -1,0 +1,153 @@
+\section{First-moment realization details}\label{app:first-moment-details}
+
+\subsection{Attainment at fixed nonsingular data}
+
+\begin{proof}[Proof of Proposition~\ref{thm:H4}] Every hidden rate is at most \(\tau\), since each hidden total departure rate is a positive diagonal entry of \(K\) and their sum is \(\tau\). Visible-to-hidden rates are bounded by \(k_i/P_i\), where \(k_i=\sum_jR_{ij}\) is fixed. Direct rates are fixed by \(F,P\). Thus all rates lie in a fixed compact box.
+
+The hidden masses have a uniform positive lower bound. Let \(k_{\max}=\max(k_1,k_2)\). Since each row of \(C\) has sum at most \(\tau\), \(|\det C|\le\tau^2\). For either hidden state \(h\), stationarity gives \(\sum_i A_{ih}\le\pi_h K_{hh}\le\pi_h\tau\). Bounding the other column entries of \(A\) by \(k_{\max}\) gives \(|\det A|\le\pi_h\tau k_{\max}\). From \(\det A\det C=\det R\det K\) we obtain
+
+\begin{equation}\label{eq:H14}
+\pi_h\ge\frac{|\det R|\Delta}{\tau^3 k_{\max}}>0.
+\end{equation}
+
+Take a minimizing sequence of finite-entropy fits and a convergent subsequence of their rates and stationary masses. Equations \eqref{eq:H13} keep \(K\) uniformly nonsingular, so the excursion data remain equal to \(R,L\) in the limit. The limiting stationary masses remain positive by \eqref{eq:H14}.
+
+Extend \((x-y)\log(x/y)\) to the nonnegative quadrant by assigning zero at \((0,0)\) and \(+\infty\) when exactly one argument is positive. This function is lower semicontinuous. A finite-entropy sublevel limit therefore has reciprocal support. It is irreducible: the direct visible edge connects the visible states, and a hidden component disconnected from them would make the killed block \(K\) singular. Entropy lower semicontinuity now gives a minimizing admissible model. This proves the proposition. Notice that a general nonclosed reciprocal-support class is \emph{not} being declared compact; compactness is used together with finite entropy and the nonsingular-data constraints. \end{proof}
+
+\subsection{Equal means admit a saturating two-state realization}\label{equal-means-admit-a-saturating-two-state-realization}
+
+Assume now \(\mathcal C_2(d)\ne\varnothing\), \(\det R>0\) and \(\Delta m=0\). Set
+
+\[c=(R_{12}/R_{21},1)^T,\qquad D_c=\operatorname{diag}(c),\qquad
+ G=D_c^{-1}R,\quad H=D_c^{-1}L.\]
+
+The cross-mean condition makes both \(G,H\) symmetric. Their diagonal entries are positive; \(\det G>0\), and \(\det H>0\) because \(\det L=\det R/\det K>0\). Consequently both are positive definite.
+
+Their unique symmetric positive square roots define
+
+\[S=H^{-1/2}GH^{-1/2},\qquad Z=H^{-1/2}G.\]
+
+Both \(S\) and \(H\) are positive definite and \(Z\) is invertible. The forced symmetrised Laplace kernel is
+
+\begin{equation}\label{eq:H17}
+D_c^{-1}\mathcal K(s)=G(G+sH)^{-1}G=Z^T(S+sI)^{-1}Z.
+\end{equation}
+
+Its time-density is \(\mathcal F(t)=Z^Te^{-St}Z\). Because \eqref{eq:H17} agrees with the kernel of an actual feasible model, uniqueness of the Laplace transform of finite exponential matrix functions makes \(\mathcal F(t)\) entrywise nonnegative. In particular \(\mathcal F_{12}(0)\ge0\).
+
+We need the following elementary two-dimensional realization lemma.
+
+\begin{lemma}[Positive two-mode rotation]\label{lem:rotation} If \(S\) is a \(2\times2\) positive-definite symmetric matrix, \(Z\) is invertible, and \([Z^Te^{-St}Z]_{12}\ge0\) for every \(t\ge0\), there is an orthogonal change of hidden coordinates giving matrices \(M,B\) with
+
+\begin{equation}\label{eq:H18}
+M>0,\quad M_{12}\le0,\quad B\ge0\text{ entrywise},\qquad
+ B^T(M+sI)^{-1}B=Z^T(S+sI)^{-1}Z.
+\end{equation}
+
+\end{lemma}
+
+\begin{proof} Diagonalise \(S\) with eigenvalues \(0<\lambda_1\le\lambda_2\). For distinct eigenvalues write the transformed rows of \(Z\) as \(u,v\). Positivity at large \(t\) implies \(u_1u_2\ge0\), and at zero implies \(u_1u_2+v_1v_2\ge0\). Choose the sign of \(u\) so \(u\ge0\).
+
+If \(u_1u_2=0\), the zero-time inequality gives \(v_1v_2\ge0\), so choose its sign to have \(v\ge0\); the diagonal coordinates already work. The same applies when \(u>0\) and \(v_1v_2\ge0\).
+
+In the remaining case choose the sign of \(v\) so \(v_1<0<v_2\). The interval
+
+\[-v_1/u_1\le t_0\le u_2/v_2\]
+
+is nonempty precisely because of the zero-time inequality. Let \(\theta\in(0,\pi/2)\) satisfy \(\tan\theta=t_0\), and rotate the hidden rows by
+
+\[O=\begin{pmatrix}\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta\end{pmatrix}.\]
+
+Both columns of \(B=O\binom uv\) are nonnegative. Also
+
+\[[O\operatorname{diag}(\lambda_1,\lambda_2)O^T]_{12}
+=(\lambda_1-\lambda_2)\sin\theta\cos\theta\le0.\]
+
+This proves the assertion in the distinct case, including the case of a degenerate allowable interval. If the eigenvalues coincide, \(S=\lambda I\). The positive-definite Gram matrix \(Z^TZ\) has nonnegative off-diagonal entry and therefore has a nonnegative triangular Gram factor \(B\) (for a Gram matrix $\bigl(\begin{smallmatrix}a&c\\c&d\end{smallmatrix}\bigr)$, use $B=\bigl(\begin{smallmatrix}\sqrt a&c/\sqrt a\\0&\sqrt{d-c^2/a}\end{smallmatrix}\bigr)$). Two invertible matrices with the same Gram matrix differ by an orthogonal factor. Take \(M=\lambda I\). \end{proof}
+
+Apply the lemma to \eqref{eq:H17}. Define
+
+\[W=M^{-1}B,\quad t=W\mathbf1,\quad
+ \pi_H=\operatorname{diag}(t)Wc,\]
+
+and
+
+\begin{equation}\label{eq:H19}
+K_* =\operatorname{diag}(t)^{-1}M\operatorname{diag}(t),\quad
+ C_* =\operatorname{diag}(t)^{-1}B,\quad
+ A_* =D_c B^T\operatorname{diag}(t).
+\end{equation}
+
+The inverse of a symmetric positive-definite \(2\times2\) matrix with nonpositive off-diagonal entries is entrywise nonnegative. Since \(B\) is invertible and nonnegative, every row is nonzero, so \(t\) and \(Wc\) are strictly positive. Thus both hidden masses are positive. Moreover \(K_*\mathbf1=C_*\mathbf1\), and off-diagonal entries of \(K_*\) are nonpositive, so \(-K_*\) is a valid killed generator with exit matrix \(C_*\).
+
+Use the prescribed visible masses, entrance rates \(Q_{VH}=\operatorname{diag}(P_1,P_2)^{-1}A_*\) and direct rates \(F_{ij}/P_i\). The hidden stationarity identity follows from \(K_*^T\pi_H=A_*^T\mathbf1\). Also
+
+\[\mathbf1^T\pi_H=c^T W^TW\mathbf1=c^TH\mathbf1=P_H.\]
+
+The realized matrices are
+
+\[A_*K_*^{-1}C_*=D_cB^TM^{-1}B=R,
+\qquad A_*K_*^{-2}C_*=D_cB^TM^{-2}B=L.\]
+
+Consequently the coarse flows and visible stationarity also match. Reciprocal support holds at every boundary edge since both directions vanish exactly when the corresponding entry of \(B\) vanishes, and at the hidden pair because \(M\) is symmetric. Each hidden state connects to a visible state because its row of \(B\) is nonzero. Thus the full chain is irreducible.
+
+Finally introduce positive reference weights \(w_i=P_i/c_i\) at visible states and \(w_h=t_h^2\) at hidden states. Every edge with a hidden endpoint obeys
+
+\[w_xq_{xy}=w_yq_{yx}.\]
+
+This is reversibility on the hidden-containing subnetwork with respect to reference weights, not a claim that the stationary whole model is reversible. Along any excursion \(i\to H\to j\), its stationary path-rate ratio to its reverse is \(c_i/c_j\). Return excursions have ratio one. The cross-excursion entropy is therefore exactly \((R_{12}-R_{21})\log(c_1/c_2)\), and direct jumps provide the other term in \eqref{eq:H1}. The constructed model attains \(B(d)\). This proves the sufficient direction of Theorem~\ref{thm:H2}.
+
+\subsection{Second moments restore a dimension-independent positive gap}\label{second-moments-restore-a-dimension-independent-positive-gap}
+
+Let \(M_p=\mathbb E_pT^2\) and \(M_q=\mathbb E_qT^2\). Every finite model has finite values, but a compatible-model class need not have a uniform bound. The elementary inequality
+
+\[(x-y)\log(x/y)\ge2(x-y)^2/(x+y)\]
+
+and Cauchy--Schwarz give
+
+\[D(p\Vert q)+D(q\Vert p)
+\ge2\int\frac{(p-q)^2}{p+q}
+\ge\frac{2(\Delta m)^2}{M_p+M_q}.\]
+
+Combining with \eqref{eq:H5} proves, in \emph{any} finite hidden dimension,
+
+\begin{equation}\label{eq:H20}
+\sigma(Q)-B(d)\ge
+\frac{2\min(R_{12},R_{21})(\Delta m)^2}{M_p+M_q}.
+\end{equation}
+
+Since every finite admissible chain has finite second moments, \eqref{eq:H20} also proves the nonattainment assertion in Theorem~\ref{thm:H1} whenever \(\Delta m\ne0\). A known finite upper bound on the sum of conditional second moments restores a strictly positive unrestricted lower bound whenever \(\Delta m\ne0\).
+
+When \(\Delta m\ne0\), any sequence at these fixed data with entropy excess \(e_n=\sigma(Q_n)-B(d)\to0\) must have
+
+\begin{equation}\label{eq:H21}
+M_{p,n}+M_{q,n}\ge
+\frac{2\min(R_{12},R_{21})(\Delta m)^2}{e_n}\longrightarrow\infty.
+\end{equation}
+
+\subsection{An explicit example}\label{two-explicit-examples}
+
+\subsubsection{Feasible but unsafe reduced data}\label{feasible-but-unsafe-reduced-data}
+
+Take
+
+\[R=\begin{pmatrix}9/2&3\\2&5/2\end{pmatrix},\quad
+ L=\begin{pmatrix}1/20&1/25\\3/100&9/200\end{pmatrix},\]
+
+\[P=(2/5,87/200,33/200),\qquad F_{12}=1,\quad F_{21}=2.\]
+
+All other coarse flows are determined by consistency. A two-hidden-state fit consists of channels
+
+\[M_1=\begin{pmatrix}4&2\\1&1/2\end{pmatrix},\quad
+ M_2=\begin{pmatrix}1/2&1\\1&2\end{pmatrix},\quad
+ t_1=1/100,\quad t_2=1/50.\]
+
+Here \(B(d)=\log3\), this displayed witness has entropy \(\log4\), \(\Delta m=-1/600\), \(a=3/100\) and \(b=1/5000\). Hence
+
+\begin{equation}\label{eq:H22}
+I_\infty=I_4=\log3,\qquad
+ I_2\ge\log3+\frac{5(17-12\sqrt2)}{18}.
+\end{equation}
+
+The last additive term is approximately \(0.0081770143\). The construction in Section~\ref{exact-first-moments-with-arbitrarily-little-extra-dissipation} supplies exact six-state fits with these same data and any sufficiently small positive \(\varepsilon\), for example with fast time \(\delta=1/1000\).

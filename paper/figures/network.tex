@@ -1,0 +1,16 @@
+\begin{tikzpicture}[state/.style={circle,draw,minimum size=7mm,inner sep=1pt},link/.style={<->,>=Stealth}]
+\draw[dashed,rounded corners] (-1.6,-2.1) rectangle (1.6,2.2);
+\node[state] (v1) at (-3,0) {$1$};
+\node[state] (v2) at (3,0) {$2$};
+\node[state] (h1) at (-.8,1.2) {$h_1$};
+\node[state] (h2) at (.8,1.2) {$h_2$};
+\node[state] (h3) at (0,-1.3) {$h_3$};
+\draw[link] (h1)--(h2);
+\draw[link] (v1)--(h1);\draw[link] (v2)--(h2);
+\draw[link] (v1) to[bend left=23] (h2);
+\draw[link] (v2) to[bend right=23] (h1);
+\draw[link,densely dashed] (v1)--node[below,sloped,font=\small] {$O(\varepsilon)$}(h3);
+\draw[link,densely dashed] (v2)--node[below,sloped,font=\small] {$O(\varepsilon)$}(h3);
+\draw[link] (v1)--node[above,font=\small] {direct visible jumps}(v2);
+\node[font=\small] at (0,2.55) {one observed hidden label $H$};
+\end{tikzpicture}
