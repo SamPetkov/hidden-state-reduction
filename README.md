@@ -6,6 +6,20 @@ Samuil Petkov · Department of Physics, École normale supérieure, Université 
 
 Can a smaller hidden model match the observed data exactly and still overestimate dissipation? The paper gives a chain with three hidden states for which every exact fit using two hidden states produces more than sixty times the true entropy production. It also characterizes when the reduction is safe and shows why finite observation can miss a persistent bias. The [earlier example](https://github.com/SamPetkov/hidden-state-dissipation-gap) gives background on the obstruction.
 
+<!-- mathematical-illustration -->
+## How can a rarely visited state still account for 5% of the time?
+
+Suppose a sensor can tell when a system leaves either of two visible states, but everything in between looks the same. One hidden state averages ten visits per 10,000 time units, with a mean stay of 50 units. Now reduce the entry rate tenfold and raise the mean stay to 500 units. Its share of time stays fixed, even as a short recording becomes more likely to miss it.
+
+That slow state matters when estimating entropy production, a measure of how different a process looks under time reversal. In the paper’s three-hidden-state example, a two-hidden-state model can reproduce the observed time shares, flows between labels, excursion frequencies and mean durations exactly. Yet every such fit overestimates entropy production by a factor exceeding 60. The paper characterizes when a two-state hidden budget preserves the lowest compatible value.
+
+![A rectangle gets taller and narrower as visits become rarer and longer. The slow state keeps a five percent share of time.](docs/intuition/motion.gif)
+
+The rectangle uses the slow state’s exact stationary entry rate and mean residence time from the example, with rounded readouts for a range of parameter values.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## Check the family of examples
 
 The [family argument](paper/sections/family.tex) reduces the lower-bound calculation to a box for the fit parameters. The [published checker](paper/anc/certify_I2.py) verifies the flow formulas symbolically, then bounds them over the box with rational intervals. For $0 \lt \varepsilon \le 1/1000$, the target is $7/5$. Use Python 3 with SymPy and leave Python assertions enabled.
