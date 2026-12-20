@@ -1,5 +1,7 @@
 # Entropy production under hidden-state reduction
 
+[Single-column PDF](reading-edition/main.pdf) · [LaTeX source](reading-edition/main.tex)
+
 Samuil Petkov · Department of Physics, École normale supérieure, Université PSL
 
 [Hexagon 2611.00657v1](https://hexagonmath.org/2611.00657v1) · [PDF](https://hexagonmath.org/pdf/2611.00657v1) · [LaTeX source](paper/main.tex)
